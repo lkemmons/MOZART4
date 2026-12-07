@@ -1,0 +1,74 @@
+#!/bin/csh
+#---------------------------------------------
+# LSF "template" batch script to run mz4 simulation
+#---------------------------------------------
+#BSUB -W 0:10                           # hrs:minutes to execute
+#MARKER1
+#BSUB -P nnnnnnnn                       # user CISL project number
+#BSUB -q regular                        # submit to "regular" queue
+   
+#----------------------------------------
+# IBM binding
+#----------------------------------------
+ setenv TARGET_CPU_RANGE "-1"
+#----------------------------------------
+# MPI Environment
+#----------------------------------------
+setenv MP_STDINMODE		0
+setenv MP_LABELIO   	        yes
+setenv MP_WAIT_MODE poll
+setenv MP_POLLING_INTERVAL 20000000
+setenv MP_USE_BULK_XFER yes
+setenv MP_BULK_MIN_MSG_SIZE 12k
+setenv MP_EAGER_LIMIT 10240
+setenv MP_EUILIB us
+setenv MP_EUIDEVICE sn_all
+setenv MP_INSTANCES 2
+#----------------------------------------
+# OMP Environment
+#----------------------------------------
+setenv OMP_DYNAMIC FALSE
+#MARKER2
+setenv XLSMPOPTS		"stack=64000000:spins=0:yields=0"
+
+#----------------------------------------
+# Run Environment
+#----------------------------------------
+setenv SAVE_ALL_TASKS no
+setenv MEMORY_AFFINITY MCM
+setenv AIXTHREAD_SCOPE S
+setenv MALLOCMULTIHEAP true
+setenv LDR_CNTRL "DATAPSIZE=64K@TEXTPSIZE=64K@STACKPSIZE=64K"
+
+set rundir = `pwd`
+#MARKER3
+
+set filenm = $exe:t
+set tmpdir = $TMPDIR/mozart/run/$filenm
+if( ! -d $tmpdir ) then
+  mkdir -p $tmpdir || exit -1
+endif
+cd $tmpdir || exit -1
+
+if( ! -d hist ) then
+  mkdir -p hist || exit -1
+endif
+if( ! -d rest ) then
+  mkdir -p rest || exit -1
+endif
+if( ! -d arch ) then
+  mkdir -p arch || exit -1
+endif
+
+set filenm = sim.params.nml
+cp $rundir/$filenm $filenm || exit 1
+
+set filenm = mz4.dat
+cp $rundir/$filenm $filenm || exit 1
+
+set namelist = $rundir/mz4.nml
+
+#----------------------------------------
+# Run the simulation
+#----------------------------------------
+mpirun.lsf /usr/local/bin/hybrid_launch $exe $namelist || exit -1

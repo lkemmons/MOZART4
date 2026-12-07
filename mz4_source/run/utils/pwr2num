@@ -1,0 +1,18 @@
+#!/bin/csh
+
+set pwrs = ($1 $2)
+
+set res = 1
+set base = (2 3)
+foreach ndx (1 2)
+  set pwr = $pwrs[$ndx]
+  set bas = $base[$ndx]
+  while( $pwr > 0 )
+    @ res *= $bas
+    @ pwr--
+  end
+end
+
+echo $res
+
+exit 0

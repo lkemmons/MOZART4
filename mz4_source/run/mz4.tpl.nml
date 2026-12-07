@@ -1,0 +1,35 @@
+ &NLIST
+ case                    = 'MZ4-synoz-NCEPT42'            ! simulation case
+ title                   = 'MZ4-synoz-NCEPT42'            ! simulation title
+ timestep                = '20m'                          ! model timestep (of form "integer{smh}") = 20 minutes
+ calendar                = 'gregorian'                    ! ncep dynamical datasets use gregorian calendar
+ icdate                  = 20060101                       ! simulation start date in yyyymmdd format
+ icsec                   = 0                              ! simulation start seconds relative to icdate
+ sim_type                = 'INITIAL'                      ! simulation type (INITIAL or RESTART)
+ sim_duration            = '1h'                           ! simulation length, in timesteps(pos) or days (neg)
+ hstfrq(1)               = '1h'                           ! freq. of history file writes, in character form
+ hstfrq(2)               = '1h'                           ! freq. of history file writes, in character form
+ arch_file               = 'FILE_STUB'
+ restart_frq             = 'monthly'                      ! freq. of restart file writes, in character form
+ mfilt(1)                = 5                              ! max number of time samples per history file
+ mfilt(2)                = 5                              ! max number of time samples per history file
+ local_data_path         = 'MZ_DATA_DIR/'                 ! top level mozart input data directory placeholder
+ dyn_flsp%nl_filename    = 'ncep_t42_20051231.nc'         ! initial dynamics file
+ dyn_flnm_prefix         = 'ncep_t42_'                    ! dynamics file prefix string
+ dyn_flnm_date_frmt      = 'yyyymmdd'                     ! dynamics file date format string
+ ic_flsp%nl_filename     = 'ic_mz4synoz_20060101.nc'      ! IC filename
+ emis_flsp%local_path    = 'MZ_DATA_DIR/emis/'            ! local path of emissions files
+ emis_timing%date        = 20060101                       ! emission timing date
+ emis_timing%type        = 'CYCLICAL'                     ! timing type (CYCLICAL, SERIAL, FIXED)
+ lght_no_prd_factor      = .25                            ! lightning NOx scale factor
+ sim_data_file           = 'mz4.dat'                      ! simulation data filename
+ hsttimav(1)%list        = 'PS','U','V','T','H2O','Q','RELHUM','PBLH','TROPLEV','NOX','NOY',
+                           'CLOUD','PRECC','PRECL','LNO_COL_PROD','LNO_PROD','FLASHFRQ','CLDHGT',
+                           'DTCBS','DTOCS','DTSO4','DTANT','DTSAL','DTDUST','DTTOTAL','FRACDAY','SAD',
+                           'DUST1','DUST2','DUST3','DUST4','SA1_SRC','SA2_SRC','SA3_SRC','SA4_SRC'
+ hsttimav(2)%list        = 'PS','T','Q','H2O','PBLH','TROPLEV','NOX','NOY','DTTOTAL','FRACDAY'
+ oronm = 'LAND'                      ! variable name for NCEP files
+ phisnm = 'PHI'                      ! variable name for NCEP files
+ shflxnm = 'HFLX'                    ! variable name for NCEP files
+ qflxsc = 4.33e-7                    ! scale factor for NCEP files
+ /

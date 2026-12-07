@@ -1,0 +1,146 @@
+   2
+   0   0   0   0   0   0   0   0   0   0
+   0   0   0   0   0   0   0   0   0   0
+   0   0  97   0  25  49   0   0   0   0
+   0  11   4   0   0   2   3  16  49  43
+   3   0  37   0
+   0   0   0   0   0   0   0   0   0   0
+   0   0   0   0   0   0   0   0   0   0
+   0   0  38   0   0   0   0   0   0   9
+   0   0   0   0   0   1   0   0   0   0
+   0   0   0   0
+O3_VMR_avrg                     O_VMR_avrg                      O1D_VMR_avrg                    N2O_VMR_avrg                    
+NO_VMR_avrg                     NO2_VMR_avrg                    NO3_VMR_avrg                    HNO3_VMR_avrg                   
+HO2NO2_VMR_avrg                 N2O5_VMR_avrg                   H2_VMR_avrg                     OH_VMR_avrg                     
+HO2_VMR_avrg                    H2O2_VMR_avrg                   CH4_VMR_avrg                    CO_VMR_avrg                     
+CH3O2_VMR_avrg                  CH3OOH_VMR_avrg                 CH2O_VMR_avrg                   CH3OH_VMR_avrg                  
+C2H5OH_VMR_avrg                 C2H4_VMR_avrg                   EO_VMR_avrg                     EO2_VMR_avrg                    
+CH3COOH_VMR_avrg                GLYALD_VMR_avrg                 C2H6_VMR_avrg                   C2H5O2_VMR_avrg                 
+C2H5OOH_VMR_avrg                CH3CHO_VMR_avrg                 CH3CO3_VMR_avrg                 CH3COOOH_VMR_avrg               
+C3H6_VMR_avrg                   C3H8_VMR_avrg                   C3H7O2_VMR_avrg                 C3H7OOH_VMR_avrg                
+PO2_VMR_avrg                    POOH_VMR_avrg                   CH3COCH3_VMR_avrg               RO2_VMR_avrg                    
+ROOH_VMR_avrg                   BIGENE_VMR_avrg                 ENEO2_VMR_avrg                  MEK_VMR_avrg                    
+MEKO2_VMR_avrg                  MEKOOH_VMR_avrg                 BIGALK_VMR_avrg                 ALKO2_VMR_avrg                  
+ALKOOH_VMR_avrg                 ISOP_VMR_avrg                   ISOPO2_VMR_avrg                 ISOPOOH_VMR_avrg                
+MVK_VMR_avrg                    MACR_VMR_avrg                   MACRO2_VMR_avrg                 MACROOH_VMR_avrg                
+MCO3_VMR_avrg                   HYDRALD_VMR_avrg                HYAC_VMR_avrg                   CH3COCHO_VMR_avrg               
+XO2_VMR_avrg                    XOOH_VMR_avrg                   C10H16_VMR_avrg                 TERPO2_VMR_avrg                 
+TERPOOH_VMR_avrg                TOLUENE_VMR_avrg                CRESOL_VMR_avrg                 TOLO2_VMR_avrg                  
+TOLOOH_VMR_avrg                 XOH_VMR_avrg                    BIGALD_VMR_avrg                 GLYOXAL_VMR_avrg                
+PAN_VMR_avrg                    ONIT_VMR_avrg                   MPAN_VMR_avrg                   ISOPNO3_VMR_avrg                
+ONITR_VMR_avrg                  CB1_VMR_avrg                    CB2_VMR_avrg                    OC1_VMR_avrg                    
+OC2_VMR_avrg                    SOA_VMR_avrg                    SO2_VMR_avrg                    DMS_VMR_avrg                    
+SO4_VMR_avrg                    NH3_VMR_avrg                    NH4_VMR_avrg                    NH4NO3_VMR_avrg                 
+SA1_VMR_avrg                    SA2_VMR_avrg                    SA3_VMR_avrg                    SA4_VMR_avrg                    
+Rn_VMR_avrg                     Pb_VMR_avrg                     O3S_VMR_avrg                    SYNOZ_VMR_avrg                  
+O3RAD_VMR_avrg                  
+   1   2   3   4   5   6   7   8   9  10  11  12  13  14  15  16  17  18  19  20
+  21  22  23  24  25  26  27  28  29  30  31  32  33  34  35  36  37  38  39  40
+  41  42  43  44  45  46  47  48  49  50  51  52  53  54  55  56  57  58  59  60
+  61  62  63  64  65  66  67  68  69  70  71  72  73  74  75  76  77  78  79  80
+  81  82  83  84  85  86  87  88  89  90  91  92  93  94  95  96  97
+NO_SRF_EMIS_avrg                CH2O_SRF_EMIS_avrg              CO_SRF_EMIS_avrg                C2H6_SRF_EMIS_avrg              
+C2H4_SRF_EMIS_avrg              C3H8_SRF_EMIS_avrg              C3H6_SRF_EMIS_avrg              BIGALK_SRF_EMIS_avrg            
+BIGENE_SRF_EMIS_avrg            ISOP_SRF_EMIS_avrg              C10H16_SRF_EMIS_avrg            TOLUENE_SRF_EMIS_avrg           
+CH3OH_SRF_EMIS_avrg             C2H5OH_SRF_EMIS_avrg            CH3COCH3_SRF_EMIS_avrg          CH3CHO_SRF_EMIS_avrg            
+MEK_SRF_EMIS_avrg               Rn_SRF_EMIS_avrg                CB1_SRF_EMIS_avrg               CB2_SRF_EMIS_avrg               
+OC1_SRF_EMIS_avrg               OC2_SRF_EMIS_avrg               SO2_SRF_EMIS_avrg               DMS_SRF_EMIS_avrg               
+NH3_SRF_EMIS_avrg               
+   5  19  16  27  22  34  33  47  42  50  63  66  20  21  39  30  44  93  78  79
+  80  81  83  84  86
+O3_DEP_VEL_avrg                 NO2_DEP_VEL_avrg                HNO3_DEP_VEL_avrg               NO_DEP_VEL_avrg                 
+HO2NO2_DEP_VEL_avrg             CH3OOH_DEP_VEL_avrg             CH2O_DEP_VEL_avrg               CO_DEP_VEL_avrg                 
+H2O2_DEP_VEL_avrg               POOH_DEP_VEL_avrg               CH3COOOH_DEP_VEL_avrg           PAN_DEP_VEL_avrg                
+MPAN_DEP_VEL_avrg               C2H5OOH_DEP_VEL_avrg            ONIT_DEP_VEL_avrg               C3H7OOH_DEP_VEL_avrg            
+ROOH_DEP_VEL_avrg               CH3COCHO_DEP_VEL_avrg           CH3COCH3_DEP_VEL_avrg           Pb_DEP_VEL_avrg                 
+ONITR_DEP_VEL_avrg              MACROOH_DEP_VEL_avrg            XOOH_DEP_VEL_avrg               ISOPOOH_DEP_VEL_avrg            
+CH3CHO_DEP_VEL_avrg             CH3OH_DEP_VEL_avrg              C2H5OH_DEP_VEL_avrg             GLYALD_DEP_VEL_avrg             
+HYAC_DEP_VEL_avrg               HYDRALD_DEP_VEL_avrg            ALKOOH_DEP_VEL_avrg             MEKOOH_DEP_VEL_avrg             
+TOLOOH_DEP_VEL_avrg             TERPOOH_DEP_VEL_avrg            CH3COOH_DEP_VEL_avrg            SO2_DEP_VEL_avrg                
+SO4_DEP_VEL_avrg                SOA_DEP_VEL_avrg                NH3_DEP_VEL_avrg                NH4_DEP_VEL_avrg                
+NH4NO3_DEP_VEL_avrg             CB1_DEP_VEL_avrg                CB2_DEP_VEL_avrg                OC1_DEP_VEL_avrg                
+OC2_DEP_VEL_avrg                SA1_DEP_VEL_avrg                SA2_DEP_VEL_avrg                SA3_DEP_VEL_avrg                
+SA4_DEP_VEL_avrg                
+   1   6   8   5   9  18  19  16  14  38  32  73  75  29  74  36  41  60  39  94
+  77  56  62  52  30  20  21  26  59  58  49  46  69  65  25  83  85  82  86  87
+  88  78  79  80  81  89  90  91  92
+H2O2_WET_DEP_RATE_avrg          HNO3_WET_DEP_RATE_avrg          HO2NO2_WET_DEP_RATE_avrg        CH3OH_WET_DEP_RATE_avrg         
+SO4_WET_DEP_RATE_avrg           NH4NO3_WET_DEP_RATE_avrg        CB2_WET_DEP_RATE_avrg           OC2_WET_DEP_RATE_avrg           
+SOA_WET_DEP_RATE_avrg           SA1_WET_DEP_RATE_avrg           NH4_WET_DEP_RATE_avrg           
+   1   2   7  20  33  37  38  39  34  40  36
+NO_EXT_FRC_avrg                 CO_EXT_FRC_avrg                 SO2_EXT_FRC_avrg                SYNOZ_EXT_FRC_avrg              
+   1   2   3   4
+O3_PROD_avrg                    CO_PROD_avrg                    
+40011003
+O3_LOSS_avrg                    CO_LOSS_avrg                    CH4_LOSS_avrg                   
+400110031001
+O3_ADV_avrg                     O3_DPS_avrg                     O3_CNV_avrg                     O3_DIF_avrg                     
+O3_CHM_avrg                     O3_XFLX_avrg                    O3_YFLX_avrg                    O3_ZFLX_avrg                    
+CO_ADV_avrg                     CO_DPS_avrg                     CO_CNV_avrg                     CO_DIF_avrg                     
+CO_CHM_avrg                     CO_XFLX_avrg                    CO_YFLX_avrg                    CO_ZFLX_avrg                    
+   1   1   1   1   1   1   1   1  16  16  16  16  16  16  16  16
+O3_DRY_DEP_FLX_avrg             NO2_DRY_DEP_FLX_avrg            HNO3_DRY_DEP_FLX_avrg           NO_DRY_DEP_FLX_avrg             
+HO2NO2_DRY_DEP_FLX_avrg         CH3OOH_DRY_DEP_FLX_avrg         CH2O_DRY_DEP_FLX_avrg           CO_DRY_DEP_FLX_avrg             
+H2O2_DRY_DEP_FLX_avrg           POOH_DRY_DEP_FLX_avrg           CH3COOOH_DRY_DEP_FLX_avrg       PAN_DRY_DEP_FLX_avrg            
+MPAN_DRY_DEP_FLX_avrg           C2H5OOH_DRY_DEP_FLX_avrg        ONIT_DRY_DEP_FLX_avrg           C3H7OOH_DRY_DEP_FLX_avrg        
+ROOH_DRY_DEP_FLX_avrg           CH3COCHO_DRY_DEP_FLX_avrg       CH3COCH3_DRY_DEP_FLX_avrg       Pb_DRY_DEP_FLX_avrg             
+ONITR_DRY_DEP_FLX_avrg          MACROOH_DRY_DEP_FLX_avrg        XOOH_DRY_DEP_FLX_avrg           ISOPOOH_DRY_DEP_FLX_avrg        
+CH3CHO_DRY_DEP_FLX_avrg         CH3OH_DRY_DEP_FLX_avrg          C2H5OH_DRY_DEP_FLX_avrg         GLYALD_DRY_DEP_FLX_avrg         
+HYAC_DRY_DEP_FLX_avrg           HYDRALD_DRY_DEP_FLX_avrg        ALKOOH_DRY_DEP_FLX_avrg         MEKOOH_DRY_DEP_FLX_avrg         
+TOLOOH_DRY_DEP_FLX_avrg         TERPOOH_DRY_DEP_FLX_avrg        CH3COOH_DRY_DEP_FLX_avrg        SO2_DRY_DEP_FLX_avrg            
+SO4_DRY_DEP_FLX_avrg            SOA_DRY_DEP_FLX_avrg            NH3_DRY_DEP_FLX_avrg            NH4_DRY_DEP_FLX_avrg            
+NH4NO3_DRY_DEP_FLX_avrg         CB1_DRY_DEP_FLX_avrg            CB2_DRY_DEP_FLX_avrg            OC1_DRY_DEP_FLX_avrg            
+OC2_DRY_DEP_FLX_avrg            SA1_DRY_DEP_FLX_avrg            SA2_DRY_DEP_FLX_avrg            SA3_DRY_DEP_FLX_avrg            
+SA4_DRY_DEP_FLX_avrg            
+   1   6   8   5   9  18  19  16  14  38  32  73  75  29  74  36  41  60  39  94
+  77  56  62  52  30  20  21  26  59  58  49  46  69  65  25  83  85  82  86  87
+  88  78  79  80  81  89  90  91  92
+H2O2_WETDEP_FLUX_avrg           HNO3_WETDEP_FLUX_avrg           CH2O_WETDEP_FLUX_avrg           CH3OOH_WETDEP_FLUX_avrg         
+POOH_WETDEP_FLUX_avrg           CH3COOOH_WETDEP_FLUX_avrg       HO2NO2_WETDEP_FLUX_avrg         ONIT_WETDEP_FLUX_avrg           
+MVK_WETDEP_FLUX_avrg            MACR_WETDEP_FLUX_avrg           C2H5OOH_WETDEP_FLUX_avrg        C3H7OOH_WETDEP_FLUX_avrg        
+ROOH_WETDEP_FLUX_avrg           CH3COCHO_WETDEP_FLUX_avrg       Pb_WETDEP_FLUX_avrg             MACROOH_WETDEP_FLUX_avrg        
+XOOH_WETDEP_FLUX_avrg           ONITR_WETDEP_FLUX_avrg          ISOPOOH_WETDEP_FLUX_avrg        CH3OH_WETDEP_FLUX_avrg          
+C2H5OH_WETDEP_FLUX_avrg         GLYALD_WETDEP_FLUX_avrg         HYAC_WETDEP_FLUX_avrg           HYDRALD_WETDEP_FLUX_avrg        
+CH3CHO_WETDEP_FLUX_avrg         ISOPNO3_WETDEP_FLUX_avrg        ALKOOH_WETDEP_FLUX_avrg         MEKOOH_WETDEP_FLUX_avrg         
+TOLOOH_WETDEP_FLUX_avrg         TERPOOH_WETDEP_FLUX_avrg        CH3COOH_WETDEP_FLUX_avrg        SO2_WETDEP_FLUX_avrg            
+SO4_WETDEP_FLUX_avrg            SOA_WETDEP_FLUX_avrg            NH3_WETDEP_FLUX_avrg            NH4_WETDEP_FLUX_avrg            
+NH4NO3_WETDEP_FLUX_avrg         CB2_WETDEP_FLUX_avrg            OC2_WETDEP_FLUX_avrg            SA1_WETDEP_FLUX_avrg            
+SA2_WETDEP_FLUX_avrg            SA3_WETDEP_FLUX_avrg            SA4_WETDEP_FLUX_avrg            
+    1014    2008    3019    4018    5038    6032    7009    8074    9053   10054
+   11029   12036   13041   14060   15094   16056   17062   18077   19052   20020
+   21021   22026   23059   24058   25030   26076   27049   28046   29069   30065
+   31025   32083   33085   34082   35086   36087   37088   38079   39081   40089
+   41090   42091   43092
+CH4_LIFETIME_avrg               CO_LIFETIME_avrg                O3_LIFETIME_avrg                
+100110034001
+jo2_avrg                        jo1d_avrg                       jo3p_avrg                       jn2o_avrg                       
+jno2_avrg                       jn2o5_avrg                      jhno3_avrg                      jno3_avrg                       
+jho2no2_avrg                    jch3ooh_avrg                    jch2o_a_avrg                    jch2o_b_avrg                    
+jh2o2_avrg                      jch3cho_a_avrg                  jpooh_avrg                      jch3co3h_avrg                   
+jpan_avrg                       jmpan_avrg                      jmacr_avrg                      jmvk_avrg                       
+jc2h5ooh_avrg                   jc3h7ooh_avrg                   jrooh_avrg                      jacet_avrg                      
+jmgly_avrg                      jxooh_avrg                      jonitr_avrg                     jisopooh_avrg                   
+jhyac_avrg                      jglyald_avrg                    jmek_avrg                       jbigald_avrg                    
+jglyoxal_avrg                   jalkooh_avrg                    jmekooh_avrg                    jtolooh_avrg                    
+jterpooh_avrg                   
+   1   2   3   4   5   6   7   8   9  10  11  12  13  14  15  16  17  18  19  20
+  21  22  23  24  25  26  27  28  29  30  31  32  33  34  35  36  37
+O3_VMR_avrg                     O3RAD_VMR_avrg                  O3S_VMR_avrg                    CO_VMR_avrg                     
+NO_VMR_avrg                     NO2_VMR_avrg                    PAN_VMR_avrg                    HNO3_VMR_avrg                   
+OH_VMR_avrg                     HO2_VMR_avrg                    H2O2_VMR_avrg                   CH3O2_VMR_avrg                  
+C2H6_VMR_avrg                   C3H8_VMR_avrg                   C2H4_VMR_avrg                   C3H6_VMR_avrg                   
+BIGALK_VMR_avrg                 BIGENE_VMR_avrg                 TOLUENE_VMR_avrg                ISOP_VMR_avrg                   
+C10H16_VMR_avrg                 CH3OH_VMR_avrg                  C2H5OH_VMR_avrg                 CH2O_VMR_avrg                   
+CH3CHO_VMR_avrg                 CH3COCH3_VMR_avrg               MEK_VMR_avrg                    DMS_VMR_avrg                    
+SO2_VMR_avrg                    SO4_VMR_avrg                    NH3_VMR_avrg                    NH4_VMR_avrg                    
+NH4NO3_VMR_avrg                 CB1_VMR_avrg                    CB2_VMR_avrg                    OC1_VMR_avrg                    
+OC2_VMR_avrg                    SOA_VMR_avrg                    
+   1  97  95  16   5   6  73   8  12  13  14  17  27  34  22  33  47  42  66  50
+  63  20  21  19  30  39  44  84  83  85  86  87  88  78  79  80  81  82
+jo1d_rcon_avrg                  jno2_rcon_avrg                  jho2no2_rcon_avrg               jch2o_a_rcon_avrg               
+jch2o_b_rcon_avrg               jch3cho_a_rcon_avrg             jmacr_rcon_avrg                 jmvk_rcon_avrg                  
+jacet_rcon_avrg                 
+   2   5   9  11  12  14  19  20  24
+CO_PROD_avrg                    
+1003
+  0

@@ -1,0 +1,42 @@
+set tmp_flsp = tmp.$$
+set tmp1_flsp = tmp1.$$
+cp arch/$arch_file $tmp_flsp
+if( $status ) then
+  echo "cp arch/$arch_file $tmp_flsp failed; error = $status"
+  exit -1
+endif
+set nlines = `wc -l $tmp_flsp`
+@ nsets = $nlines[1] / 5
+echo "Archiving starts "`date` > $arch_out
+echo " " >> $arch_out
+while( $nsets > 0 )
+  set lines = `sed -n '1,5p' $tmp_flsp`
+  set arch_opts = "-pe $lines[1]"
+  if( $lines[2] == EC ) then
+    set arch_opts = "$arch_opts -class reliability=economy"
+  endif
+  set arch_opts = "$arch_opts $lines[3] mss:$lines[4]"
+  msrcp $arch_opts
+  set cstat = $status
+  echo "msrcp $arch_opts" >> $arch_out
+  if( $cstat ) then
+    echo "*******************************************************************************' >> $arch_out
+    echo "msrcp failed; error = $cstat"
+    echo "*******************************************************************************' >> $arch_out
+  else
+    if( $lines[5] != 0 ) then
+      rm -f $lines[3]
+    endif
+  endif
+  @ nsets--
+  if( $nsets > 0 ) then
+    sed '1,5d' $tmp_flsp >! $tmp1_flsp
+    rm -f $tmp_flsp
+    cp $tmp1_flsp $tmp_flsp
+  endif
+end
+echo " " >> $arch_out
+echo "Archiving ends   "`date` >> $arch_out
+rm -f $tmp_flsp
+rm -f $tmp1_flsp
+exit 0

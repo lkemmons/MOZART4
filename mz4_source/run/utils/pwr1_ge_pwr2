@@ -1,0 +1,13 @@
+#!/bin/csh
+
+set pwr1 = ($1 $2)
+set pwr2 = ($3 $4)
+
+@ num1 = `./.pwr2num $pwr1`
+@ num2 = `./.pwr2num $pwr2`
+
+if( $num1 >= $num2 ) then
+  exit 1
+else
+  exit 0
+endif

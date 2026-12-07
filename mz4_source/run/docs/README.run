@@ -1,0 +1,280 @@
+   +====================================================================+
+   | Note: this file, MZ4ROOT/run/docs/README.run, is just an           |
+   |       ordinary ascii file and may be printed with the usual Linux  |
+   |       print commands such as enscript or lpr                       |
+   +====================================================================+
+
+     Purpose : setup and run a mozart simulation
+
+     Usage   : in the MZ4ROOT/run directory issue the command:
+           
+               run_mz4 [argument] [argument] ...
+
+     WARNING : You have to run the configuration utility cfg_mz4 in the
+               MZ4ROOT/configuration directory before running any simulation.
+               (MZ4ROOT denotes the top level mozart4 directory)
+               For configuration information issue the command :
+                 cfg_mz4 help
+               in the MZ4ROOT/configuration directory.
+
+     Details : General
+
+             - No arguments are required
+
+             - If present each argument is of the form :
+
+               keyword=value
+
+               Note that no whitespace (blanks, tabs, ... ) is allowed
+               in each keyword=value argument
+
+             - Individual arguments must be separated by one or more blanks
+
+             - Keywords are case insensitive; that is model= and ModeL=
+               both denote the "model" keyword
+
+             - Invalid arguments are ignored
+
+             - Duplicate keywords are processed; last argument, left to right, takes effect
+
+             - Value case sensitivity depends on the keyword; see "Details : Arguments"
+ 
+     Details : Arguments
+
+                           Value case                                                            Value 
+               Keyword     sensitive    Valid value           Description                        Default    
+               -------     ----------   -----------           -----------                        -------
+               model       no           {hyb,mpi,omp,sng}     (1)                                (a)
+               np          no           integer > 1           number mpi processes/node          (b)
+               nt          no           integer > 0           number openmp threads/node         (c)
+               nodes       no           integer > 0           number of compute nodes            1 (d)
+               nml         yes          valid filespec        simulation namelist file           (e) 
+               dat         yes          valid filespec        simulation i/o file                (f) 
+               exe         yes          valid filespec        simulation executable file         (g)
+               log         yes          valid filespec        simulation ascii log file          (h)
+               bfile       yes          valid filespec        batch queue file                   (i)
+               pjno        no           valid integer         NCAR project number                (j)
+               data_dir    yes          valid directory       mozart input data directory        None (k)
+               full_node    -           no value              use all cpus                       None (l)
+
+               Notes
+               -----
+
+               (a) - "model" default is taken from the mz4 configuration file MZ4.cfg
+               (b) - for {mpi,hyb} executables np defaults to {4,2} mpi processes
+                     (np is ignored for {sng,omp} executables) per node
+               (c) - for {omp,hyb} executables nt defaults to {4,2} openmp threads
+                     (nt is ignored for {sng,mpi} executables) per node
+               (d) - for {hyb,mpi} models nodes defaults to one execution node
+                     and is not used for {omp,sng} models
+                   - nodes is only applicable to computing sites with batch queuing
+                   - nodes if set for single node systems such as personal laptops
+                     or workstations will be ignored and default to one
+
+                For notes {e,f,g,h,i} the file specified may be a simple file
+                name or a complete file specification (a relative path ending
+                in a file name; i.e. "log=/home/smith/mz4/run/mz4.sim3.out")
+
+               (e) - if unspecified "nml", short for namelist, will default to
+                     mz4.tpl.nml
+                   - the default namelist file is setup for a short one hour
+                     simulation thus a copy of mz4.tpl.nml is frequently edited
+                     to alter the basic simulation controls and used in place of
+                     the default via the "nml=" option
+               (f) - if unspecified "dat" will default to mz4.tpl.dat 
+                   - the "dat" file contains each netcdf history file's output
+                     controls which are output by the preprocessor mozpp
+                   - see example 7 for a changing the history file outputs
+               (g) - if unspecified "exe", short for executable,  will default to
+                     mz4_$model, where $model is one of {sng,omp,mpi,hyb}, in the
+                     MZ4ROOT/model/bin directory
+               (h) - if unspecified "log", short for log file, will default to
+                     mz4_$model.out where $model is one of {sng,omp,mpi,hyb}
+               (i) - if unspecified "bfile", short for batch queue file, will default
+                     to MZ4ROOT/run/scripts/$site.scrpt( presently only site
+                     == NCAR exists)
+
+               (j) - if specified "pjno", short for project number , will override
+                     any setting in the MZ4ROOT/run/scrpts/NCAR.scprt file.  The
+                     distributed NCAR.scprt file has a "place holder" entry
+                     "nnnnnnnn" for the project number; the line beginning with
+	             "#BSUB -P ..." and containing the string "CISL".  Presently
+	             this option applies only to the NCAR supercomputing environment.
+	             You may edit the NCAR.scrpt file and replace the place holder
+                     project number with a valid entry.  If you do edit the
+                     NCAR.scrpt file be sure not to alter the CISL string.  If you
+                     prefer you may leave the place holder project number in place
+	             and use the "pjno=" option to specify the project number on
+                     a per command basis.
+
+               (k) - if specified "data_dir" will override the default setting in
+                     the configuration file; this is an rare option but could be
+                     useful when there are two substancially different sets of
+	             input data for horizontal resolutions t42 and say t63( only
+                     one input data directory can be defined in the configuration
+	             file MZ4.cfg)
+
+               (l) - "full_node" applies only to non-batch queue environments such
+                     as workstations or laptops where by default all models except
+                     "sng" are configured to run on one-half the full node cpu count
+                   - "full_node" removes this restriction and will use all cpus if
+                      possible
+
+               (1) - a mozart simulation is run with one of the four following executables
+
+                     sng = single cpu(no openmp or mpi)
+                           - the slowest option
+                           - most likely to run
+                           - mostly for historical purposes
+                     omp = distributes computation over cpus sharing a common memory using
+                           openmp compiler directives
+                           - generally only efficient with four or fewer cpus
+                     mpi = distributes computation over cpus using mpi functions
+                           - your computing environment must be able to build and run mpi executables
+                           - mozart limits the mpi process count depending on the number of spatial latitudes
+                             (for the supplied mozart model the mpi process count must be <= 16)
+                     hyb = distributes computation over cpus using a combination
+                           of mpi functions and openmp compiler directives
+                           - your computing environment must be able to build and run mpi executables
+                           - mozart limits the mpi process count depending on the number of spatial latitudes
+                             (for the supplied mozart model the mpi process count must be <= 16)
+
+     +---------------------------------------------------------------------+
+     |  From mozart4's viewpoint the computing world is differentiated     |
+     |  by whether or not you are running on a system with batch queuing.  |
+     |  A personal workstation with 2 chips each with 4 cpus almost        |
+     |  never has batch queuing whereas an supercomputer installation      |
+     |  with thousands of total cpus always has a batch queuing system.    |
+     |  Machines such as the Cray CX1 and the SGI OctaneIII which have     |
+     |  tens of cpus and fall in between the personal workstation and      |
+     |  the supercomputer have batch queuing systems.                      |
+     +---------------------------------------------------------------------+
+
+     Examples : non-batch queue
+
+               (1) run_mz4
+                  
+                   This is the simpliest run command.  All arguments will assume
+	           default values.  The simulation will run in foreground.  The
+                   log file will default to MZ4ROOT/run/mz4_$model.out.  Since the
+                   the simulation will execute in foreground the operating system
+                   will not respond to commands until the simulation has finished.
+
+                   To recap the following defaults are in place for a simulation
+                   in a non-batch environment (assuming cfg_mz4 was run with
+                   default options)
+
+                     (i) - simulation uses the hybrid mz4_hyb executable
+                    (ii) - simulation has four total execution threads - two
+                           mpi processes x two openmp threads per mpi process -
+                           and will use four cpus if available
+                   (iii) - simulation uses a copy of the mz4.tpl.nml file after the
+                           MZ_DATA_DIR string is replaced by the data_dir setting in
+                           the MZ4.cfg configuration file
+                    (iv) - simulation uses the mz4.tpl.dat to specify history
+                           file output
+
+                   To kill the simulation enter the command ^C (hold down control
+	           and c keys simultaneously)
+
+               (2) run_mz4 &
+                  
+                   Same as example (1) except the simulation will run in background.
+                   To halt the simulation enter the command "fg" followed by ^C.
+
+               (3) run_mz4 log=mz4.tst.out
+
+                   Same as example (1) except log output from the simulation
+	           will go to file mz4.tst.out in directory MZ4ROOT/run.
+
+               (4) run_mz4 exe=$MZ4ROOT/model/bin/mz4.dbg.hyb log=mz4.tst.out
+
+                   Same as example (3) except the simulation will use
+                   executable mz4.dbg.hyb in the MZ4ROOT/model/bin directory.
+                   Note that the model option will use the default from the
+	           configuration file; hyb.  It is possible and generally
+                   unhealthy to mismatch the model and actual executable
+                   when specifying the "exe=" and/or "model=" options.  An
+	           extreme example would be trying to run a "sng" executable
+	           with "model" either set to or defaulting to "hyb.
+
+               (5) run_mz4 model=omp log=mz4.omp.out &
+
+                   Otherwise the same as example (4) except log file output
+                   goes to mz4.omp.out, the simulation is run in background,
+                   and the simulation uses the executable mz4_omp in the 
+                   MZ4ROOT/model/bin directory.
+
+               (6) run_mz4 data_dir=$HOME/data/my_data log=mz4.omp.out &
+
+                   The same as example (3) except the default mozart input data
+                   directory is the $HOME/data/my_data directory.
+
+               (7) run_mz4 nml=mz4.case1.nml dat=mz4.case1.dat
+
+                   The same as example (1) except that the simulation namelist
+	           file, default mz4.tpl.nml, is mz4.case1.nml in the current
+	           working directory (cwd) and the simulation history output
+	           file, default mz4.tpl.dat, is mz4.case1.dat.
+
+               (8) run_mz4 nt=4 &
+
+                   The same as example (2) except that the simulation will use
+                   four openmp threads per mpi process for a hyb model, eight
+                   total mpi processes for an mpi model, or four total threads
+                   for an omp model.  If the default model is hyb then this
+                   simulation will use eight total execution threads;
+                   np x nt and np is the default setting of two.
+
+               (9) run_mz4 full_node &
+
+                   For non-batch queue systems this is exactly the same as example (8)
+                   for model {hyb,mpi}. However, for model "omp", run_mz4 limits the
+                   openmp thread count to {4,8} depending on whether or not you are
+                   running in a batch queuing environment no matter the number of
+	           total cpus on a node.
+
+
+     Examples : batch queue
+
+              At the time of this release only the NCAR computing site, site=NCAR,
+	      has automated batch script creation and submission to the batch
+              queuing system.  If you wish to have your site automated send email
+	      to stacy@ucar.edu and be prepared to send a sample batch script you
+	      or a colleague submit to your queuing system.  We will try to send
+	      you back a modified run_mz4 suitable for your environment.
+
+	      The following examples will only work at the NCAR computing site.
+
+              (10) run_mz4 pjno=12344321
+
+	           Similar to example (1) this will run a hybrid executable on
+                   one 32 cpu node using 16 mpi processes, 4 openmp threads per
+                   mpi process( this assumes SMT on the IBM Power6 ). Note that
+                   this assumes that the default batch script file, MZ4ROOT/
+                   run/scrpts/NCAR.scrpt, has not be modified to set the project
+                   number and thus the "pjno=" option is required.
+
+              (11) run_mz4 nodes=2
+
+	           Same as example (10) except that this time the simulation will
+	           use two 32 cpu nodes. And this example assumes that the user
+	           has set the project number in the MZ4ROOT/run/scrpts/NCAR.scrpt file.
+
+              (12) run_mz4 bfile=myscript
+
+	           Same as example (11) except that rather than using the default
+	           MZ4ROOT/run/scrpts/NCAR.scrpt template back queue file the file
+                   MZ4ROOT/run/myscript will be used.  The recommended method to
+                   setup your own batch queue file is to copy the default batch
+                   file to your working file, carefully modify the working file,
+	           and then direct run_mz4 to use the working file with the "bfile="
+	           option.  There is nothing to prevent you from directly modifying
+	           the NCAR.scrpt file but we discourage this course of action.
+                   To successfully create your own batch queue file you will need
+	           to have knowledge about how to construct batch queue files for
+	           your system.  And you should not remove any lines containing
+	           the string MARKER from your working copy.  Creating, modifying,
+	           and using your own batch queue file is a common operation once
+                   you are ready to launch simulations going beyond the short, 
+                   standard simulation supplied with mozart. 

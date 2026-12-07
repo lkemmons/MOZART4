@@ -1,0 +1,13 @@
+#!/bin/csh
+
+set pwr1 = (2 1)
+set pwr2 = (3 0)
+
+pwr1_lt_pwr2 $pwr1 $pwr2
+if( $status ) then
+  echo "`pwr2num $pwr1` < `pwr2num $pwr2`"
+else
+  echo "`pwr2num $pwr1` >= `pwr2num $pwr2`"
+endif
+
+exit 0
