@@ -1,0 +1,29 @@
+   :=====================================================================+
+   | Note: this file, MZ4ROOT/preproc/docs/README.make.mozpp, is just an  
+   |       ordinary ascii file and may be printed with the usual Linux   |
+   |       print commands such as enscript or lpr                        |
+   +=====================================================================+
+
+     Purpose : build the mozart preprocessor moz_pp
+
+     Usage   : in the MZ4ROOT/preproc directory issue the command:
+
+               make_mozpp
+
+     Details : General
+
+             - There are no arguments
+
+     Examples : 
+
+               (1) make_mozpp
+                  
+                   That's all there is to it.  If successful make_mozpp will :
+
+	             (a) produce the mozart preprocessor executable moz_pp
+                         in the MZ4ROOT/preproc/bin directory.
+
+                   Once the preprocessor is built you can preprocess mozart
+                   preprocessor input files in the MZ4ROOT/preproc/inputs
+                   directory( issue the command "mozpp help" in MZ4ROOT/
+                   /preproc/inputs for more details )

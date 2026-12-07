@@ -1,0 +1,48 @@
+   +=====================================================================+
+   | Note: this file, MZ4ROOT/preproc/docs/README.mozpp, is just an      |
+   |       ordinary ascii file and may be printed with the usual Linux   |
+   |       print commands such as enscript or lpr                        |
+   +=====================================================================+
+
+     Purpose : preprocess a mozart "preprocessor" input file
+
+     Usage   : in the MZ4ROOT/preproc/inputs directory issue the command:
+           
+               mozpp filename
+
+     Details : General
+
+             - The only argument, which is required, is the input filename
+               to preprocess.  Traditionally preprocessor input files have
+               a ".inp" suffix but this is only mozart convention and you
+               may use any valid file system filename.
+
+     Examples : 
+
+               (1) mozpp mz4_synoz_ncept42.inp
+                  
+                   That's all there is to it.  If successful mozpp will :
+
+	             (a) produce the mozpp.subs.tar tar file which contains
+                         all fortran90 source code required to build a
+                         mozart executable reflecting the simulation described
+                         in the preprocessor input file.
+
+	             (b) produce the mozart history archive file, traditionally
+                         named *.dat, that contains variables and arrays 
+	                 controlling the chemistry output to the history archive
+	                 file(s).
+
+	             (c) produce the mozart preprocessing simulation "document"
+	                 file, traditionally named *.doc.  Although not required
+	                 to either build a mozart executable or run an executable
+                         we encourage you look at this file if you are setting
+                         up a simulation with chemistry modifications.
+
+                   If successful mozpp will list the locations of the outputs
+                   (a) ... (c) on your screen.
+
+                   If unsuccessful you should look at the end of the document
+                   file for preprocessor error diagnostics.  The preprocessor
+                   behaves as the Linux shell would; first error halts preprocessing.
+
